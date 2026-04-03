@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1769268012626,
+    "title": "Scaffolding",
+    "company": "ASEAN COOPERATIVE",
+    "location": "Japan",
+    "salary": "254467 Yen",
+    "category": "other",
+    "type": "Full Time",
+    "experience": "Not specified",
+    "urgent": false,
+    "image": "/uploads/1769267915236-597401270-INSPIRE-INTERNATIONAL-EMPLOYMENT-9-magh--Japan--332326-page-0001.jpg"
+  },
+  {
+    "id": 1,
+    "title": "Registered Nurse",
+    "company": "Premium Healthcare Facility",
+    "location": "Dubai, UAE",
+    "salary": "5000+ AED",
+    "category": "healthcare",
+    "type": "Full Time",
+    "experience": "3+ years",
+    "urgent": true,
+    "image": "/images/nurses.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Professional Security Guard",
+    "company": "Elite Security Services",
+    "location": "Doha, Qatar",
+    "salary": "2000 - 3000+ AED",
+    "category": "security",
+    "type": "Full Time",
+    "experience": "2+ years",
+    "urgent": true,
+    "image": "/images/security-guard.png"
+  },
+  {
+    "id": 3,
+    "title": "HVAC Technician",
+    "company": "Technical Services Group",
+    "location": "Qatar",
+    "salary": "2000 QAR",
+    "category": "technical",
+    "type": "Full Time",
+    "experience": "4+ years",
+    "urgent": false,
+    "image": "/images/ac.png"
+  },
+  {
+    "id": 4,
+    "title": "Skilled Trades & General Labor",
+    "company": "Tirhal Employment",
+    "location": "UAE",
+    "salary": "1100 - 1400 AED",
+    "category": "construction",
+    "type": "Full Time",
+    "experience": "2+ years",
+    "urgent": true,
+    "image": "/images/tirhal.png"
+  }
+]

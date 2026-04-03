@@ -1,0 +1,18 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/api/apply/route": "/api/apply",
+  "/api/contact/route": "/api/contact",
+  "/chairman-message/page": "/chairman-message",
+  "/contact/page": "/contact",
+  "/documents/page": "/documents",
+  "/jobs/page": "/jobs",
+  "/leadership/page": "/leadership",
+  "/legal-documents/page": "/legal-documents",
+  "/page": "/",
+  "/partners/page": "/partners",
+  "/robots.txt/route": "/robots.txt",
+  "/services/page": "/services",
+  "/sitemap.xml/route": "/sitemap.xml"
+}

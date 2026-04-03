@@ -1,0 +1,18 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/api/apply/route": "app/api/apply/route.js",
+  "/api/contact/route": "app/api/contact/route.js",
+  "/chairman-message/page": "app/chairman-message/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/documents/page": "app/documents/page.js",
+  "/jobs/page": "app/jobs/page.js",
+  "/leadership/page": "app/leadership/page.js",
+  "/legal-documents/page": "app/legal-documents/page.js",
+  "/page": "app/page.js",
+  "/partners/page": "app/partners/page.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/services/page": "app/services/page.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js"
+}
