@@ -6,6 +6,11 @@ type FooterLink = {
   href: string;
 };
 
+type FooterColumnProps = {
+  title: string;
+  links?: FooterLink[];
+};
+
 type SocialLink = FooterLink & {
   id: 'facebook' | 'linkedin' | 'twitter' | 'instagram';
 };
@@ -105,7 +110,7 @@ export default function MarketingFooter({ variant = 'full', className }: Marketi
               {FOOTER_DATA.company.description}
             </p>
             <div className="flex gap-4">
-              {FOOTER_DATA.socialLinks.map((social) => (
+              {(FOOTER_DATA.socialLinks || []).map((social) => (
                 <a
                   key={social.id}
                   href={social.href}
@@ -126,7 +131,7 @@ export default function MarketingFooter({ variant = 'full', className }: Marketi
           <div className="space-y-6">
             <h3 className={`${capsStyles.badge} text-[#0F172A] dark:text-white`}>Company</h3>
             <ul className="space-y-3 text-sm">
-              {FOOTER_DATA.companyLinks.map((link) => (
+              {(FOOTER_DATA.companyLinks || []).map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -149,7 +154,7 @@ export default function MarketingFooter({ variant = 'full', className }: Marketi
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6">
-              {FOOTER_DATA.legalLinks.map((link) => (
+              {(FOOTER_DATA.legalLinks || []).map((link) => (
                 <Link
                   key={link.label}
                   href={link.href}
@@ -166,17 +171,12 @@ export default function MarketingFooter({ variant = 'full', className }: Marketi
   );
 }
 
-type FooterColumnProps = {
-  title: string;
-  links: FooterLink[];
-};
-
-function FooterColumn({ title, links }: FooterColumnProps) {
+function FooterColumn({ title, links = [] }: FooterColumnProps) {
   return (
     <div className="space-y-6">
       <h3 className={`${capsStyles.badge} text-[#0F172A] dark:text-white`}>{title}</h3>
       <ul className="space-y-3 text-sm">
-        {links.map((link) => (
+        {(links || []).map((link) => (
           <li key={link.label}>
             <Link
               href={link.href}

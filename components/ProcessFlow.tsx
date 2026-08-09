@@ -19,7 +19,7 @@ interface ProcessFlowProps {
 export default function ProcessFlow({
   title = 'How It Works',
   subtitle = 'From application to deployment',
-  steps,
+  steps = [],
   accentColor = 'emerald',
 }: ProcessFlowProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -47,16 +47,16 @@ export default function ProcessFlow({
 
   // Auto-advance through steps (respects pause state)
   useEffect(() => {
-    if (!isVisible || isPaused) return;
+    if (!isVisible || isPaused || !steps || steps.length === 0) return;
 
     const interval = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % steps.length);
+      setActiveStep((prev) => (prev + 1) % (steps.length || 1));
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isVisible, isPaused, steps.length]);
+  }, [isVisible, isPaused, steps]);
 
-  const progressPercentage = ((activeStep + 1) / steps.length) * 100;
+  const progressPercentage = steps && steps.length > 0 ? ((activeStep + 1) / steps.length) * 100 : 0;
 
   return (
     <section ref={sectionRef} className="relative">
@@ -146,7 +146,7 @@ export default function ProcessFlow({
 
             {/* Premium Step Circles */}
             <div className="relative flex items-start justify-between pt-8">
-              {steps.map((step, index) => {
+              {(steps || []).map((step, index) => {
                 const isActive = index === activeStep;
                 const isCompleted = index < activeStep;
                 const isHovered = index === hoveredStep;
@@ -264,7 +264,7 @@ export default function ProcessFlow({
           <div
             className={`mx-auto max-w-3xl mt-12 transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
               }`}
-            style={{ transitionDelay: `${400 + steps.length * 100}ms` }}
+            style={{ transitionDelay: `${400 + (steps?.length || 0) * 100}ms` }}
           >
             <div className="group relative">
               {/* Glow effect */}
@@ -302,7 +302,7 @@ export default function ProcessFlow({
                       {/* Step counter badge */}
                       <div className="flex-shrink-0 px-3 py-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 shadow-lg shadow-orange-500/30">
                         <span className="text-sm font-bold text-white">
-                          {activeStep + 1}/{steps.length}
+                          {activeStep + 1}/{(steps?.length || 0)}
                         </span>
                       </div>
                     </div>
@@ -333,7 +333,7 @@ export default function ProcessFlow({
           <div
             className={`mt-10 flex justify-center transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-4 opacity-0 scale-95'
               }`}
-            style={{ transitionDelay: `${500 + steps.length * 100}ms` }}
+            style={{ transitionDelay: `${500 + (steps?.length || 0) * 100}ms` }}
           >
             <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-slate-50 to-orange-50/50 shadow-lg shadow-slate-200/60 border border-slate-200/60 dark:from-slate-900 dark:to-orange-900/20 dark:shadow-slate-900/60 dark:border-slate-700/60">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 shadow-md">
@@ -361,7 +361,7 @@ export default function ProcessFlow({
 
         {/* Mobile Vertical Timeline */}
         <div className="lg:hidden space-y-6">
-          {steps.map((step, index) => {
+          {(steps || []).map((step, index) => {
             const isActive = index === activeStep;
             const isCompleted = index < activeStep;
 
@@ -421,7 +421,7 @@ export default function ProcessFlow({
                     </div>
 
                     {/* Connecting line */}
-                    {index < steps.length - 1 && (
+                    {index < (steps?.length || 0) - 1 && (
                       <div className="w-0.5 flex-1 my-2 bg-gradient-to-b from-emerald-300 via-amber-300 to-orange-300" style={{ minHeight: '2rem' }} />
                     )}
                   </div>

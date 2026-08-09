@@ -78,6 +78,7 @@ type MarketingNavbarProps = {
   companyPages?: MarketingNavPageLink[];
   resourcePages?: MarketingNavPageLink[];
   offsetTop?: boolean;
+  alwaysSolid?: boolean;
 };
 
 export default function MarketingNavbar({
@@ -85,6 +86,7 @@ export default function MarketingNavbar({
   companyPages = MARKETING_COMPANY_PAGES,
   resourcePages = MARKETING_RESOURCE_PAGES,
   offsetTop = true,
+  alwaysSolid = false,
 }: MarketingNavbarProps) {
   const navRef = useRef<HTMLElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -141,8 +143,8 @@ export default function MarketingNavbar({
     <>
       <nav
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${scrolled
-          ? 'bg-white/80 backdrop-blur-md shadow-sm border-b border-slate-200/50 dark:bg-slate-900/80 dark:border-slate-800 dark:shadow-slate-900/50 py-0'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${scrolled || alwaysSolid
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/50 dark:bg-slate-900/95 dark:border-slate-800 dark:shadow-slate-900/50 py-0'
           : 'bg-transparent border-transparent py-2'
           }`}
       >
@@ -155,7 +157,7 @@ export default function MarketingNavbar({
           {/* Desktop Navigation */}
           <div className="hidden flex-1 items-center justify-end gap-6 lg:flex">
             <div className="flex items-center gap-6">
-              {navigationLinks.map((item) => (
+              {(navigationLinks || []).map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -180,9 +182,9 @@ export default function MarketingNavbar({
                 </button>
                 {openDropdown === 'company' && (
                   <div className="absolute left-1/2 top-full z-50 mt-3 w-[340px] -translate-x-1/2 rounded-[26px] border border-emerald-100/70 bg-white/95 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur dark:border-slate-800 dark:bg-slate-900">
-                    <p className={`${capsStyles.meta} mb - 3 text - emerald - 600 dark: text - emerald - 300`}>Company</p>
+                    <p className={`${capsStyles.meta} mb-3 text-emerald-600 dark:text-emerald-300`}>Company</p>
                     <div className="space-y-2">
-                      {companyPages.map((page) => (
+                      {(companyPages || []).map((page) => (
                         <Link
                           key={page.href}
                           href={page.href}
@@ -213,9 +215,9 @@ export default function MarketingNavbar({
                 </button>
                 {openDropdown === 'resources' && (
                   <div className="absolute left-1/2 top-full z-50 mt-3 w-[360px] -translate-x-1/2 rounded-[26px] border border-emerald-100/70 bg-white/95 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.18)] backdrop-blur dark:border-slate-800 dark:bg-slate-900">
-                    <p className={`${capsStyles.meta} mb - 3 text - emerald - 600 dark: text - emerald - 300`}>Programs & Docs</p>
+                    <p className={`${capsStyles.meta} mb-3 text-emerald-600 dark:text-emerald-300`}>Programs & Docs</p>
                     <div className="space-y-2">
-                      {resourcePages.map((page) => (
+                      {(resourcePages || []).map((page) => (
                         <Link
                           key={page.href}
                           href={page.href}
@@ -300,9 +302,9 @@ export default function MarketingNavbar({
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1 }}
                   >
-                    <p className={`${capsStyles.meta} mb - 4 text - slate - 400 dark: text - slate - 500`}>Navigation</p>
+                    <p className={`${capsStyles.meta} mb-4 text-slate-400 dark:text-slate-500`}>Navigation</p>
                     <div className="flex flex-col gap-2">
-                      {navigationLinks.map((item) => (
+                      {(navigationLinks || []).map((item) => (
                         <Link
                           key={item.href}
                           href={item.href}
@@ -320,9 +322,9 @@ export default function MarketingNavbar({
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 }}
                   >
-                    <p className={`${capsStyles.meta} mb - 4 text - slate - 400 dark: text - slate - 500`}>Company</p>
+                    <p className={`${capsStyles.meta} mb-4 text-slate-400 dark:text-slate-500`}>Company</p>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      {companyPages.map((page) => (
+                      {(companyPages || []).map((page) => (
                         <Link
                           key={page.href}
                           href={page.href}
@@ -341,9 +343,9 @@ export default function MarketingNavbar({
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 }}
                   >
-                    <p className={`${capsStyles.meta} mb - 4 text - slate - 400 dark: text - slate - 500`}>Resources</p>
+                    <p className={`${capsStyles.meta} mb-4 text-slate-400 dark:text-slate-500`}>Resources</p>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      {resourcePages.map((page) => (
+                      {(resourcePages || []).map((page) => (
                         <Link
                           key={page.href}
                           href={page.href}

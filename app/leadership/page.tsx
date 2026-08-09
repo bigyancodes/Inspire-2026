@@ -60,6 +60,7 @@ const leadershipTeam: LeaderData[] = [
       { value: '5000+', label: 'Placements' },
     ],
   },
+
   {
     id: 'partner',
     name: 'Rajan Shrestha',
@@ -71,19 +72,6 @@ const leadershipTeam: LeaderData[] = [
     stats: [
       { value: 'Doha', label: 'Office' },
       { value: '50+', label: 'GCC Partners' },
-    ],
-  },
-  {
-    id: 'gm',
-    name: 'Rajan Luitel',
-    title: 'General Manager',
-    tagline: 'Operational Excellence',
-    focus: 'Operations & Transparency',
-    message: "Clarity builds trust. As General Manager, I ensure our operations run smooth, transparent, and accountable at every touchpoint. From candidate intake to employer delivery, our processes are built on efficiency without shortcuts. We track every step, communicate proactively, and resolve issues before they escalate. Because our reputation is built on your success—and we take that seriously.",
-    image: '/images/team/general-manager-hq.png',
-    stats: [
-      { value: '25+', label: 'Team' },
-      { value: '98%', label: 'Satisfaction' },
     ],
   },
 ];
@@ -223,7 +211,7 @@ function LeaderModal({ leader, isOpen, onClose }: LeaderModalProps) {
 
                       {/* Quick impact stats */}
                       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 dark:border-slate-800">
-                        {leader.stats.map((stat, index) => (
+                        {(leader.stats || []).map((stat, index) => (
                           <div key={index} className="text-center">
                             <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
                               {stat.value}
@@ -364,7 +352,7 @@ function LeaderCard({ leader, index, onOpenModal }: LeaderCardProps) {
 
           {/* Stats */}
           <div className="mb-6 grid grid-cols-3 gap-3 rounded-[24px] bg-slate-50 p-4 dark:bg-slate-900/50">
-            {leader.stats.map((stat, idx) => (
+            {(leader.stats || []).map((stat, idx) => (
               <div key={idx} className="text-center">
                 <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400">
                   {stat.value}
