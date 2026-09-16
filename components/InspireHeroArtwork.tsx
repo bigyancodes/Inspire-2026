@@ -165,6 +165,12 @@ export default function InspireHeroArtwork() {
           />
         ))}
       </div>
+
+      {activeLandmark && (
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-emerald-500/30 bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#075337] shadow-lg backdrop-blur dark:bg-slate-900/90 dark:text-emerald-300 animate-fade-up">
+          Active Corridor · {activeLandmark}
+        </div>
+      )}
     </div>
   );
 }
