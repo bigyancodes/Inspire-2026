@@ -41,6 +41,7 @@ const FOOTER_DATA: MarketingFooterData = {
   socialLinks: [
     { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/inspire.employment' },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/inspirenp_int/?hl=en' },
+    { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/inspire-international-employment' },
   ],
   jobSeekerLinks: [
     { label: 'Browse Jobs', href: '/jobs' },
@@ -150,7 +151,7 @@ export default function MarketingFooter({ variant = 'full', className }: Marketi
             <div className="space-y-1 text-center sm:text-left">
               <p>© {new Date().getFullYear()} {FOOTER_DATA.company.name}. All rights reserved.</p>
               <p className="text-xs">
-                {FOOTER_DATA.company.license} • {FOOTER_DATA.company.established} • {FOOTER_DATA.company.location}
+                DOFE Lic #1363/074/075 • NAFEA Member • {FOOTER_DATA.company.established} • {FOOTER_DATA.company.location}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6">
