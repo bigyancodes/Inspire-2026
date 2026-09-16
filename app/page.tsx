@@ -9,6 +9,7 @@ import MarketingNavbar from '@/components/MarketingNavbar';
 import MarketingFooter from '@/components/MarketingFooter';
 import GlobeVisualization from '@/components/GlobeVisualization';
 import JobApplicationModal from '@/components/JobApplicationModal';
+import InspireHeroArtwork from '@/components/InspireHeroArtwork';
 import { jobCategories } from '@/components/constants';
 
 const credentialTags = ['DOFE 1363/074/075', 'NAFEA Member', 'Global Payroll Partners'];
@@ -361,9 +362,9 @@ export default function Home() {
   const displayedCountries = getDisplayedCountries();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-50 text-[#0F172A] transition-colors dark:bg-slate-950 dark:text-slate-100 isolate">
+    <div className="relative min-h-screen overflow-hidden bg-[#fafaf7] text-[#0F172A] transition-colors dark:bg-slate-950 dark:text-slate-100 isolate">
 
-      <div className="pointer-events-none absolute inset-0">
+      <div className="pointer-events-none absolute inset-0 opacity-0 dark:opacity-40">
         <div className="absolute inset-x-0 top-[-164px] mx-auto h-[620px] w-full max-w-7xl bg-[radial-gradient(circle_at_top,_rgba(15,23,42,0.08),_transparent_70%)] dark:bg-[radial-gradient(circle_at_top,_rgba(6,182,212,0.25),_transparent_80%)]" />
         <div className="absolute -left-24 top-24 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,_rgba(0,191,166,0.18),_transparent_60%)] blur-[120px] dark:opacity-40" />
         <div className="absolute right-[-64px] bottom-4 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,_rgba(245,158,11,0.15),_transparent_65%)] blur-[140px] dark:opacity-40" />
@@ -380,60 +381,45 @@ export default function Home() {
       />
 
       <main className="relative z-10 pt-28">
-        <section id="home" className="relative flex min-h-[80vh] flex-col justify-center px-4 pb-0 pt-6 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10">
-          <div className="pointer-events-none absolute inset-x-0 top-10 mx-auto h-[420px] w-11/12 max-w-7xl rounded-[110px] bg-white/25 blur-[120px]" />
-          <div className="pointer-events-none absolute left-4 top-20 h-52 w-52 rounded-full bg-[radial-gradient(circle,_rgba(0,191,166,0.28),_transparent_65%)] blur-[120px]" />
-          <div className="pointer-events-none absolute right-2 bottom-6 h-40 w-40 rounded-full bg-[radial-gradient(circle,_rgba(245,158,11,0.18),_transparent_60%)] blur-[120px]" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
-            <div className="space-y-7  font-[family:'Inter',_Poppins,_sans-serif] md:pr-10 animate-fade-up">
-              <div className="flex flex-wrap items-center gap-3">
+        <section id="home" className="relative bg-[#fafaf7] px-4 pb-16 pt-10 dark:bg-slate-950 sm:px-6 sm:pt-12 lg:px-8 lg:pt-14">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-2 lg:gap-14">
+            <div className="space-y-8 font-[family:'Inter',_Poppins,_sans-serif] animate-fade-up">
+              <div className="flex flex-wrap items-center gap-2.5 lg:flex-nowrap">
                 {credentialTags.map((tag) => (
                   <span
                     key={tag}
-                    className={`inline-flex rounded-full bg-white px-4 py-2 ${capsStyles.badge} text-[#2D6A5F] shadow-[0_2px_8px_rgba(0,0,0,0.08)] ring-1 ring-white/70 dark:bg-slate-900/60 dark:text-emerald-200/80 dark:ring-slate-700 dark:shadow-[0_0_25px_rgba(6,182,212,0.25)]`}
+                    className="inline-flex whitespace-nowrap rounded-full bg-white/75 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#315f52] shadow-[0_3px_14px_rgba(15,23,42,0.06)] ring-1 ring-emerald-950/5 backdrop-blur dark:bg-slate-900/60 dark:text-emerald-200/80 dark:ring-slate-700"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="space-y-4">
-                <h1 className="text-4xl font-[family:'Poppins',_Inter,_sans-serif] font-extrabold leading-tight tracking-[-0.025em] text-[#1A1A1A] sm:text-[3.5rem] lg:text-[4rem] dark:text-white">
-                  From Nepal to the World — With Pride and Purpose
+              <div className="space-y-5">
+                <h1 className="text-[2.35rem] font-[family:'Poppins',_Inter,_sans-serif] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#123d31] sm:text-[2.8rem] lg:text-[3.25rem] dark:text-white">
+                  <span className="block">From Nepal to the</span>
+                  <span className="block">World — With Pride</span>
+                  <span className="block">and <span className="text-[#f26a21]">Purpose.</span></span>
                 </h1>
-                <p className="max-w-2xl text-base leading-relaxed text-[#4A5568] sm:text-lg dark:text-slate-300">
+                <p className="max-w-xl text-base leading-[1.75] text-[#52645e] sm:text-[1.05rem] dark:text-slate-300">
                   Inspire International Employment bridges talent and trust, helping Nepali professionals reach respected global destinations with confidence.
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-4 text-sm text-slate-500/80">
-                <div className="rounded-2xl bg-white px-5 py-3 text-left shadow-[0_18px_55px_rgba(15,23,42,0.08)] ring-1 ring-slate-200/60 dark:bg-slate-900/40 dark:text-slate-300 dark:ring-white/10 dark:shadow-[0_18px_55px_rgba(0,0,0,0.5)]">
-                  <p className={`${capsStyles.badge} text-[#64748B] dark:text-slate-400`}>Global Destinations</p>
-                  <p className="text-[2rem] font-bold text-[#00B894] leading-tight dark:text-emerald-300">10+</p>
-                </div>
-                <div className="rounded-2xl bg-white px-5 py-3 text-left shadow-[0_18px_55px_rgba(15,23,42,0.08)] ring-1 ring-slate-200/60 dark:bg-slate-900/40 dark:text-slate-300 dark:ring-white/10 dark:shadow-[0_18px_55px_rgba(0,0,0,0.5)]">
-                  <p className={`${capsStyles.badge} text-[#64748B] dark:text-slate-400`}>Hiring Partners</p>
-                  <p className="text-[2rem] font-bold text-[#00B894] leading-tight dark:text-emerald-300">227+</p>
-                </div>
-              </div>
-
               <div className="relative flex flex-col gap-3 sm:flex-row">
-                <div className="pointer-events-none absolute -left-6 top-2 hidden h-16 w-16 rounded-full bg-[radial-gradient(circle,_rgba(0,191,166,0.4),_transparent_70%)] blur-[50px] sm:block dark:opacity-60" />
-                <div className="pointer-events-none absolute right-0 bottom-0 hidden h-14 w-14 rounded-full bg-[radial-gradient(circle,_rgba(5,150,105,0.35),_transparent_70%)] blur-[40px] sm:block dark:opacity-60" />
-
                 <button
                   onClick={() => setIsGeneralApplication(true)}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00BFA6] via-[#00CAB7] to-[#00D4C6] px-6 py-4 text-base font-semibold text-white shadow-[0_25px_70px_rgba(0,180,164,0.35)] transition duration-300 hover:-translate-y-1 hover:bg-gradient-to-r hover:from-[#00a68f] hover:via-[#00bea8] hover:to-[#00cfc1] hover:shadow-[0_35px_95px_rgba(0,180,164,0.45)] animate-pulse sm:px-10"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#075337] px-7 py-3.5 text-base font-semibold text-white shadow-[0_14px_35px_rgba(7,83,55,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#06472f] hover:shadow-[0_18px_42px_rgba(7,83,55,0.24)] sm:px-9"
                 >
                   Apply Now
-                  <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                  <svg className="h-5 w-5 text-[#ff8a3d] transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </button>
 
                 <a
                   href="#sectors"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#00C2B5]/60 bg-white px-10 py-4 text-base font-semibold text-[#008F7C] shadow-[0_20px_50px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-1 hover:border-[#00D0C3]/80 hover:bg-white dark:border-emerald-200/30 dark:bg-slate-900/50 dark:text-emerald-200"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#075337]/25 bg-transparent px-7 py-3.5 text-base font-semibold text-[#075337] transition duration-300 hover:-translate-y-0.5 hover:border-[#075337]/50 hover:bg-white/70 dark:border-emerald-200/30 dark:text-emerald-200 sm:px-9"
                 >
                   Explore Sectors
                   <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
@@ -444,19 +430,8 @@ export default function Home() {
             </div>
 
             <div className="relative animate-fade-right" style={{ animationDelay: '0.12s' }}>
-              <div className="absolute -inset-5 rounded-[46px] bg-gradient-to-br from-emerald-200/40 via-transparent to-amber-200/40 blur-[100px] dark:from-emerald-400/30 dark:to-amber-500/10" />
-              <div className={`relative overflow-hidden rounded-[34px] ${SURFACE}`}>
-                <div className="relative">
-                  <Image
-                    src="/images/travel-hero.png"
-                    alt="Global mobility illustration"
-                    width={900}
-                    height={900}
-                    className="h-[320px] w-full object-cover sm:h-[350px] lg:h-[360px]"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/18 via-transparent to-slate-900/25 mix-blend-multiply dark:from-emerald-400/25 dark:to-black/60" />
-                </div>
+              <div className="relative px-1 pb-4 pt-1 sm:px-3">
+                <InspireHeroArtwork />
               </div>
             </div>
           </div>
