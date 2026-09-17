@@ -65,7 +65,13 @@ export default function JobApplicationModal({
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
-            setCvFile(e.target.files[0]);
+            const file = e.target.files[0];
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size exceeds the 5MB limit. Please upload a smaller PDF or DOC file.');
+                e.target.value = '';
+                return;
+            }
+            setCvFile(file);
         }
     };
 
