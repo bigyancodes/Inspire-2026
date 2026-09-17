@@ -402,7 +402,16 @@ export default function JobsPage() {
                           </div>
 
                           <div className="mt-6 flex items-center justify-between pt-2">
-                            <span className="text-xs font-semibold tracking-wide text-slate-400 uppercase">Posted 2 days ago</span>
+                            <div className="flex items-center gap-2">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                                <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
+                                </svg>
+                                DOFE Pre-Approved
+                              </span>
+                              <span className="text-slate-300 dark:text-slate-700">·</span>
+                              <span className="text-xs font-medium text-slate-400 uppercase tracking-wider">Verified Vacancy</span>
+                            </div>
                             <button
                               onClick={() => setSelectedJobForApplication(job.title)}
                               className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-slate-900 px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-emerald-500/30 dark:bg-white dark:text-slate-900"
