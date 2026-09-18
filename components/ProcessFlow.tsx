@@ -352,8 +352,8 @@ export default function ProcessFlow({
                 </svg>
               </div>
               <div>
-                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Average Timeline</div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">14-30 days</div>
+                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Deployment Velocity</div>
+                <div className="text-sm font-bold text-slate-900 dark:text-white">14-25 days (GCC) · 45-60 days (Japan/EU)</div>
               </div>
             </div>
           </div>
