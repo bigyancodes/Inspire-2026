@@ -332,6 +332,106 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Candidate Preparation Curriculum & Ethical Standards */}
+      <section className="relative px-4 pb-24 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16 text-center">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <ShieldCheckIcon className="h-4 w-4" />
+              <span>Inspire Academy & Excellence</span>
+            </div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+              Comprehensive Candidate Readiness Curriculum
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base text-slate-600 dark:text-slate-400">
+              Beyond placement, we invest in foundational skills, regulatory compliance, and cultural readiness so every candidate thrives from day one.
+            </p>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-3xl border border-slate-200/80 bg-white/70 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400">
+                <AcademicCapIcon className="h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Language & Fluency</h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Targeted Japanese (JFT-Basic/JLPT N4-N3), professional workplace English, and conversational Arabic for GCC environments.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700 dark:bg-teal-950/50 dark:text-teal-300">JLPT/JFT Prep</span>
+                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700 dark:bg-teal-950/50 dark:text-teal-300">Conversational</span>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200/80 bg-white/70 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                <ShieldCheckIcon className="h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Workplace Safety & OSHA</h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                International safety standards, hazardous equipment handling, emergency first aid, and site protocol certifications.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">Hazard Safety</span>
+                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">First Aid Certified</span>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200/80 bg-white/70 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                <ChatBubbleLeftRightIcon className="h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Cross-Cultural Etiquette</h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Country-specific legal rights, local customs, civic norms, and professional workplace communication expectations.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">Local Laws</span>
+                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">Cultural Norms</span>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200/80 bg-white/70 p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/60">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                <BoltIcon className="h-6 w-6" />
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Remittance & Financial Literacy</h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Formal banking channels, zero-loss digital remittance to Nepal, personal savings planning, and fraud protection guidance.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">Bank Accounts</span>
+                <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">Remittance Guide</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Ethical Charter Banner */}
+          <div className="mt-12 overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent p-8 dark:border-emerald-500/30 dark:bg-slate-900/80">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-3xl space-y-2">
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+                  <CheckCircleIcon className="h-5 w-5" />
+                  <span className="text-xs font-bold uppercase tracking-widest">DOFE License #1363/074/075 · NAFEA Member</span>
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Our Zero Hidden-Cost & Ethical Recruitment Guarantee</h3>
+                <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Every employment contract through Inspire International Employment is backed by authentic demand letters verified by the Department of Foreign Employment (DOFE) and the respective Nepalese Embassies. We strictly enforce employer-pays principles where applicable and protect candidates against illegal intermediary commissions.
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-3">
+                <Link
+                  href="/legal-documents"
+                  className="rounded-full bg-emerald-600 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-emerald-500 hover:shadow-emerald-500/25 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+                >
+                  Verify Credentials
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Process Section */}
       <section className="relative overflow-hidden bg-white/50 py-32 backdrop-blur-sm dark:bg-slate-900/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
