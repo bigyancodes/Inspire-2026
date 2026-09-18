@@ -148,9 +148,9 @@ const employerServices = [
   },
   {
     icon: ArrowPathIcon,
-    title: 'Replacement Guarantee',
-    description: 'Free replacement within 90 days if candidate performance does not meet expectations.',
-    features: ['90-day guarantee', 'Quick replacement', 'No additional charges', 'Quality assurance'],
+    title: 'Replacement & SLA Guarantee',
+    description: 'Comprehensive 90-day probationary replacement warranty with zero administrative surcharges.',
+    features: ['90-day free replacement', '14-day re-deployment turnaround', 'DOFE bilateral compliant', 'Quality assurance oversight'],
     gradient: 'from-teal-500 to-cyan-500',
     iconColor: 'text-teal-500',
     border: 'group-hover:border-teal-500/50',
