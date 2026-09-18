@@ -16,6 +16,8 @@ interface SectorItem {
   alt: string;
   placements: number;
   openings: number;
+  salaryRange?: string;
+  topCorridor?: string;
 }
 
 interface SectorsWeServeProps {
@@ -36,6 +38,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'Healthcare professionals in modern medical facility',
     placements: 320,
     openings: 45,
+    salaryRange: '¥220K–260K / $1,200+',
+    topCorridor: 'Japan · UAE',
   },
   {
     name: 'Hospitality',
@@ -45,6 +49,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'Hospitality service in luxury hotel environment',
     placements: 580,
     openings: 87,
+    salaryRange: '2,500–4,500 SAR / AED',
+    topCorridor: 'Saudi Arabia · Qatar',
   },
   {
     name: 'Construction',
@@ -54,6 +60,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'Construction workers at development site',
     placements: 450,
     openings: 62,
+    salaryRange: '1,500–3,500 QAR / AED',
+    topCorridor: 'Qatar · UAE',
   },
   {
     name: 'IT & Telecom',
@@ -63,6 +71,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'IT professionals working with advanced technology',
     placements: 125,
     openings: 28,
+    salaryRange: '4,000–8,000 AED',
+    topCorridor: 'UAE · Malaysia',
   },
   {
     name: 'Facility Management',
@@ -72,6 +82,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'Facility management team maintaining modern building',
     placements: 390,
     openings: 54,
+    salaryRange: '1,400–2,200 AED',
+    topCorridor: 'Oman · Kuwait',
   },
   {
     name: 'Automobiles',
@@ -81,6 +93,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'Automotive technicians working with modern vehicles',
     placements: 210,
     openings: 35,
+    salaryRange: '¥240K / $1,400+',
+    topCorridor: 'Japan · Poland',
   },
   {
     name: 'Sales & Retail',
@@ -90,6 +104,8 @@ const DEFAULT_SECTORS: SectorItem[] = [
     alt: 'Retail professionals providing customer service',
     placements: 275,
     openings: 41,
+    salaryRange: '2,000–3,200 AED',
+    topCorridor: 'Dubai · Bahrain',
   },
 ];
 
@@ -412,8 +428,17 @@ function SectorCard({ sector, index, onClick }: SectorCardProps) {
               </div>
             </div>
 
+            {sector.salaryRange && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
+                <span className="text-slate-500 dark:text-slate-400">Pay: <strong className="text-slate-800 dark:text-slate-200">{sector.salaryRange}</strong></span>
+                {sector.topCorridor && (
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">{sector.topCorridor}</span>
+                )}
+              </div>
+            )}
+
             {/* Learn More Link */}
-            <div className="mt-6 flex items-center gap-2 text-sm font-semibold">
+            <div className="mt-5 flex items-center gap-2 text-sm font-semibold">
               <span
                 className={`bg-gradient-to-r ${getBorderGradient(
                   index
