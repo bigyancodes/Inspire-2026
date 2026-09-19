@@ -108,6 +108,12 @@ const testimonials = [
     quote: 'Professional, ethical, and reliable. Inspire is our preferred partner for healthcare recruitment.',
     person: 'Chief HR Officer',
   },
+  {
+    company: 'Elder Care Cooperative',
+    location: 'Tokyo, Japan',
+    quote: 'Inspire’s SSW Caregiver candidates arrived with exceptional Japanese fluency and respectful workplace manners. Highly recommended.',
+    person: 'Managing Director',
+  },
 ];
 
 export default function PartnersPage() {
@@ -294,7 +300,7 @@ export default function PartnersPage() {
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {testimonials.map((testimonial, index) => (
               <div key={index} className={`${CARD} p-6`}>
                 <div className="mb-4 flex gap-1">
