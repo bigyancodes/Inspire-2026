@@ -50,10 +50,12 @@ const benefits = [
 const sectors = [
   { name: 'Hospitality & F&B', workers: '3,500+', icon: '🏨' },
   { name: 'Construction', workers: '2,800+', icon: '🏗️' },
-  { name: 'Healthcare', workers: '1,200+', icon: '🏥' },
-  { name: 'Manufacturing', workers: '900+', icon: '🏭' },
+  { name: 'Healthcare & Nursing', workers: '1,200+', icon: '🏥' },
+  { name: 'Manufacturing & CNC', workers: '900+', icon: '🏭' },
   { name: 'Facility Management', workers: '800+', icon: '🏢' },
   { name: 'Retail & Sales', workers: '600+', icon: '🛍️' },
+  { name: 'Agriculture & Food Processing', workers: '450+', icon: '🌾' },
+  { name: 'Automotive & Heavy Equipment', workers: '350+', icon: '🚗' },
 ];
 
 const process = [
