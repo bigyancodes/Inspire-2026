@@ -78,6 +78,14 @@ const coreValues = [
     iconColor: 'text-cyan-500',
     border: 'group-hover:border-cyan-500/50',
   },
+  {
+    icon: HeartIcon,
+    title: 'On-Ground Pastoral Care',
+    description: 'Airport welcome pods, 30/60/90-day wellbeing visits, and 24/7 emergency response desks in Doha and Dubai.',
+    gradient: 'from-emerald-400 to-teal-500',
+    iconColor: 'text-emerald-500',
+    border: 'group-hover:border-emerald-500/50',
+  },
 ];
 
 const milestones = [
