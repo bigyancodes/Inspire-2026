@@ -589,6 +589,37 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Welfare and DOFE Compliance Guarantee */}
+        <section className="relative px-4 pb-20 sm:px-6 lg:px-8">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-50/60 to-cyan-50/40 p-8 dark:border-emerald-500/30 dark:bg-slate-900/60 sm:p-12">
+            <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                  Government Regulated Protection
+                </span>
+                <h3 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+                  Comprehensive Candidate Welfare & Insurance Coverage
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Every deployed professional is enrolled in the Foreign Employment Welfare Fund (Baideshik Rojgar Kalyan Kosh) and covered by mandatory term life insurance up to NPR 2,000,000 before departure. We provide continuous liaison support through our destination desks.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Insurance Cover</p>
+                  <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">NPR 2M</p>
+                  <p className="mt-1 text-[11px] text-slate-500">Government mandatory term insurance</p>
+                </div>
+                <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-slate-800">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Emergency Desk</p>
+                  <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">24/7</p>
+                  <p className="mt-1 text-[11px] text-slate-500">On-ground pastoral care in Doha & Dubai</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* CTA Section */}
         <section className="relative px-4 pb-24 sm:px-6 lg:px-8">
           <div className="relative mx-auto max-w-4xl text-center">
