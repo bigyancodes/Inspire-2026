@@ -298,11 +298,35 @@ const nepalHub: CorridorNode = {
   labelOffsetX: 8,
 };
 
+const faqItems = [
+  {
+    q: 'How do I verify that an overseas job demand is approved by DOFE?',
+    a: 'Every vacancy managed by Inspire International Employment (License #1363/074/075) is officially registered with the Department of Foreign Employment (DOFE). Candidates can verify the demand Lot Number, approved vacancy quotas, and minimum salary directly on the official DOFE FEIMS portal (dofe.gov.np) before submitting their passport.',
+  },
+  {
+    q: 'What are the costs involved and does Inspire charge hidden fees?',
+    a: 'We strictly uphold ethical recruitment and the Nepal Government’s "Free Visa, Free Ticket" guidelines where applicable. We guarantee zero hidden or informal commissions. All mandatory statutory expenditures (pre-departure medical, insurance, and Foreign Employment Welfare Fund) are accompanied by formal receipts.',
+  },
+  {
+    q: 'How long does the visa processing and deployment usually take?',
+    a: 'Deployment velocity depends on the corridor. GCC corridors (Qatar, UAE, Saudi Arabia, Kuwait, Oman) typically take 14 to 25 days from interview selection to flight departure. Japan (SSW/TITP) and European permits involve language competency, embassy submissions, and take approximately 45 to 60 days.',
+  },
+  {
+    q: 'What on-ground pastoral care does Inspire provide after arrival?',
+    a: 'Our care continues throughout your deployment. We maintain an on-ground operations hub in Doha, Qatar, and dedicated liaison desks across Dubai and Riyadh. We assist with airport reception, civil ID/labor card issuance, initial accommodation settling, and conduct regular 30/60/90-day wellbeing check-ins.',
+  },
+  {
+    q: 'Can fresh candidates without prior foreign employment apply?',
+    a: 'Yes! We recruit for both experienced tradespeople and enthusiastic first-time candidates. Through the Inspire Academy in Kathmandu, we offer pre-interview skill brush-ups, interview coaching, workplace safety orientation, and foundational language guidance (including Japanese JFT/JLPT and workplace English).',
+  },
+];
+
 export default function Home() {
   const [selectedRegion, setSelectedRegion] = useState<RegionFilter>('All');
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isGeneralApplication, setIsGeneralApplication] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   // Auto-rotate carousel when "All" is selected
   useEffect(() => {
@@ -849,6 +873,63 @@ export default function Home() {
 
         <section id="sectors" className="relative">
           <SectorsWeServe />
+        </section>
+
+        <section id="faq" className="relative px-4 py-20 sm:px-6 lg:px-8">
+          <div className="relative mx-auto max-w-4xl">
+            <div className="mb-14 text-center">
+              <span className={`inline-flex items-center gap-2 rounded-full bg-emerald-100/80 px-4 py-1.5 ${capsStyles.badge} text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300`}>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Transparency & Guidance
+              </span>
+              <h2 className="mt-4 text-3xl font-[family:'Poppins',_Inter,_sans-serif] font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
+                Clear, factual guidance for job seekers regarding DOFE labor permits, visa clearance timelines, and overseas welfare.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {faqItems.map((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                return (
+                  <div
+                    key={faq.q}
+                    className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/80 shadow-[0_4px_20px_rgba(15,23,42,0.03)] backdrop-blur transition-all duration-200 dark:border-slate-800 dark:bg-slate-900/70"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                      className="flex w-full items-center justify-between gap-4 p-5 text-left text-base font-semibold text-slate-900 transition hover:text-emerald-600 dark:text-slate-100 dark:hover:text-emerald-400 sm:p-6"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-600 dark:bg-slate-800 dark:text-emerald-400">
+                          {index + 1}
+                        </span>
+                        {faq.q}
+                      </span>
+                      <svg
+                        className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 dark:text-slate-500 ${isOpen ? 'rotate-180 text-emerald-600 dark:text-emerald-400' : ''}`}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-slate-100 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600 dark:border-slate-800/80 dark:text-slate-300 sm:px-6 sm:pb-6">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
 

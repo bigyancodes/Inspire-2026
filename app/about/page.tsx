@@ -155,12 +155,21 @@ const milestones = [
   },
   {
     year: '2025',
-    title: 'Future Forward',
-    description: 'Committed to expanding to 5 new markets and innovating with AI-powered matching systems.',
-    achievement: 'AI Innovation',
-    stats: '15 Countries Target',
+    title: 'European & Pacific Expansion',
+    description: 'Scaled verified deployment corridors across Poland, Romania, and Japan SSW programs, establishing on-ground pastoral care desks.',
+    achievement: 'EU Work Permits',
+    stats: '12 Active Corridors',
     icon: LightBulbIcon,
     gradient: 'from-emerald-400 to-cyan-500',
+  },
+  {
+    year: '2026',
+    title: 'Excellence & Global Mobility',
+    description: 'Operating with 250+ vetted global partners, digitized pre-departure verification, and continuous pastoral care from Kathmandu to destination hubs.',
+    achievement: '5,500+ Deployments',
+    stats: 'Zero Exploitation Rate',
+    icon: TrophyIcon,
+    gradient: 'from-amber-400 to-emerald-500',
   },
 ];
 
