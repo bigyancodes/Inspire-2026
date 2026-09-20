@@ -185,7 +185,8 @@ const achievements = [
 const certifications = [
   { name: 'DOFE Registered', badge: 'License #1363/074-075' },
   { name: 'NAFEA Member', badge: 'Active Member' },
-  { name: 'ISO Compliant', badge: 'Quality Certified' },
+  { name: 'ISO 9001:2015', badge: 'Quality Certified' },
+  { name: 'Welfare Fund Compliant', badge: '100% Insured Deployments' },
   { name: 'Global Payroll Partners', badge: 'Verified Partner' },
 ];
 
