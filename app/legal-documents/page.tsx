@@ -17,18 +17,18 @@ type DocumentType = 'privacy' | 'terms' | 'cookies';
 const documents = {
   privacy: {
     title: 'Privacy Policy',
-    lastUpdated: 'November 1, 2024',
+    lastUpdated: 'September 2026',
     content: `
       <h2>1. Information We Collect</h2>
       <p>Inspire International Employment Pvt. Ltd. ("Inspire", "we", "us", or "our") collects information you provide directly to us, such as when you create an account, submit a job application, contact us, or otherwise interact with our services.</p>
 
-      <h3>Personal Information</h3>
+      <h3>Personal Information & Biometrics</h3>
       <ul>
         <li>Name, email address, and phone number</li>
-        <li>Date of birth and nationality</li>
-        <li>Educational qualifications and work experience</li>
-        <li>Passport and visa information</li>
-        <li>Medical records (only when required for employment)</li>
+        <li>Date of birth, nationality, and citizenship details</li>
+        <li>Educational qualifications and certified trade experience</li>
+        <li>Passport, visa, and Government DOFE labor approval records</li>
+        <li>Medical fitness certificates and mandatory biometric enrollment for FEIMS</li>
       </ul>
 
       <h2>2. How We Use Your Information</h2>
