@@ -12,6 +12,7 @@ import {
   BrexaTraining,
   BrexaRecruitmentProcess,
   BrexaGallery,
+  BrexaLivingSupport,
   BrexaRecruit,
   BrexaContactBars,
 } from './brexa-sections';
@@ -33,6 +34,7 @@ export default function JapanPage() {
       <TargetIndustriesSection lang={lang} />
       <BrexaRecruitmentProcess lang={lang} />
       <BrexaGallery lang={lang} />
+      <BrexaLivingSupport lang={lang} />
       <BrexaRecruit lang={lang} />
       <BrexaContactBars lang={lang} />
       <MarketingFooter variant="full" />

@@ -644,6 +644,96 @@ export function BrexaGallery({ lang }: { lang: Lang }) {
   );
 }
 
+/* ─── LIVING SUPPORT & DORMITORY STANDARDS ─── */
+export function BrexaLivingSupport({ lang }: { lang: Lang }) {
+  const supportPillars = [
+    {
+      icon: (
+        <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      ),
+      title: { en: 'Furnished Dormitory Standards', ja: '家具付き宿舎の基準' },
+      desc: {
+        en: 'Pre-inspected private or semi-private accommodations equipped with appliances, heating/cooling, and high-speed Wi-Fi within 30 minutes of worksites.',
+        ja: '家電製品、冷暖房、高速Wi-Fiを完備し、勤務地から30分圏内にある事前点検済みの個室または準個室をご案内します。',
+      },
+    },
+    {
+      icon: (
+        <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      ),
+      title: { en: 'Municipal & Bank Onboarding', ja: '市役所手続きおよび銀行口座開設' },
+      desc: {
+        en: 'Bilingual coordinators accompany candidates on day one to complete Resident Registration (住民票), National Health Insurance, and Japan Post Bank account opening.',
+        ja: 'バイリンガルスタッフが入国初日に同行し、住民票登録、国民健康保険、ゆうちょ銀行口座開設を完全にサポートします。',
+      },
+    },
+    {
+      icon: (
+        <svg className="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+      title: { en: '24/7 Bilingual Emergency Care', ja: '24時間バイリンガル緊急サポート' },
+      desc: {
+        en: 'Dedicated Nepali and Japanese-speaking counselors provide round-the-clock telephone and emergency hospital liaison for peace of mind.',
+        ja: 'ネパール語と日本語の専任カウンセラーが常駐し、急病時の病院案内や緊急トラブルに24時間体制で迅速に対応します。',
+      },
+    },
+  ];
+
+  return (
+    <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+          <span className="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider mb-3">
+            {lang === 'en' ? 'Candidate Welfare & Life Care' : '生活支援と福利厚生'}
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight" style={s(lang)}>
+            {lang === 'en' ? 'Holistic Post-Arrival Care in Japan' : '日本入国後の手厚い生活定着支援'}
+          </h2>
+          <p className="mt-3 text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed" style={s(lang)}>
+            {lang === 'en'
+              ? 'Inspire guarantees safe housing, administrative handholding, and continuous pastoral care under Japan’s Registered Support Organization framework.'
+              : 'インスパイアは、登録支援機関の基準に基づき、安心の住環境、各種行政手続き、そして継続的なメンタルケアを提供します。'}
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+          {supportPillars.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-red-200 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center mb-5">
+                  {item.icon}
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mb-2.5" style={s(lang)}>
+                  {item.title[lang]}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed" style={s(lang)}>
+                  {item.desc[lang]}
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-600">
+                <span>✓ {lang === 'en' ? 'Verified Standard' : '基準適合確認済'}</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ─── RECRUIT CTA: Dark background ─── */
 export function BrexaRecruit({ lang }: { lang: Lang }) {
   return (
