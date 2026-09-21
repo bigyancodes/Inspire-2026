@@ -158,6 +158,9 @@ export function SSWSection({ lang }: { lang: Lang }) {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-4 rounded-xl bg-indigo-500/10 p-3 text-xs text-indigo-700 dark:text-indigo-300 font-medium">
+                    🎌 Inspire Japan Academy provides 320+ hours of accredited JFT-Basic & JLPT N4 training with native Japanese instructors.
+                  </div>
                 </div>
              </div>
           </motion.div>
