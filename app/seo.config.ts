@@ -11,6 +11,7 @@ export const siteConfig = {
     facebook: 'https://www.facebook.com/InspireNepalOfficial',
     instagram: 'https://www.instagram.com/inspirenp_int',
     youtube: 'https://www.youtube.com/@InspireEmploymentNepal',
+    whatsapp: 'https://wa.me/9779700684245',
   },
   license: 'DOFE License #1363/074-075',
   keywords: [
@@ -22,6 +23,11 @@ export const siteConfig = {
     'foreign employment Nepal',
     'Nepal manpower agency',
     'best manpower company in Nepal',
+    'Japan SSW visa Nepal',
+    'Specified Skilled Worker Japan Nepal',
+    'Japan TITP recruitment Nepal',
+    'Europe work permit Nepal',
+    'Poland work visa Nepal',
     'Nepal to Qatar jobs',
     'Nepal to UAE jobs',
     'Nepal to Saudi Arabia jobs',
@@ -149,6 +155,11 @@ export const pageMetadata = {
     description: 'Legal documents, privacy policy, terms of service, and cookie policy for Inspire International Employment. GDPR compliant, transparent policies.',
     keywords: ['privacy policy', 'terms conditions', 'legal documents', 'cookie policy Nepal'],
   },
+  japan: {
+    title: 'Work in Japan from Nepal - SSW & TITP Programs | Inspire Japan Cell',
+    description: 'Official Specified Skilled Worker (SSW) and Technical Intern Training (TITP) pathways for Japan. Accredited language coaching, interview prep, and direct employer contracts.',
+    keywords: ['Japan jobs Nepal', 'SSW caregiver Japan Nepal', 'Japan TITP recruitment Nepal', 'learn Japanese for work Nepal', 'Japan employment Kathmandu'],
+  },
 };
 
 // Structured Data schemas
@@ -255,3 +266,34 @@ export const faqSchema = {
     }
   ]
 };
+
+export const jobPostingSchema = (job: {
+  title: string;
+  company: string;
+  location: string;
+  salary: string;
+  type: string;
+  experience: string;
+}) => ({
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: job.company,
+  },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: job.location,
+    },
+  },
+  employmentType: 'FULL_TIME',
+  baseSalary: {
+    '@type': 'MonetaryAmount',
+    currency: 'USD',
+    value: job.salary,
+  },
+  experienceRequirements: job.experience,
+});
