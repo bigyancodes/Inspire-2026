@@ -103,6 +103,7 @@ interface CountryShowcaseItem {
   metricValue: string;
   image: string;
   accent: string;
+  flightDuration?: string;
   highlight?: boolean;
 }
 
@@ -152,6 +153,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '35 partners',
     metricLabel: 'Active Placements',
     metricValue: '1,200+',
+    flightDuration: '~4.5 hrs direct',
     image: '/images/countries/uae.png',
     accent: 'from-emerald-500/20 via-transparent to-amber-500/20',
     highlight: true,
@@ -165,6 +167,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '130+ partners',
     metricLabel: 'Market Leader',
     metricValue: '#1 in GCC',
+    flightDuration: '~5 hrs direct',
     image: '/images/countries/saudi-arabia.png',
     accent: 'from-emerald-400/25 via-emerald-200/5 to-slate-900/50',
     highlight: true,
@@ -178,6 +181,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '18 partners',
     metricLabel: 'Deployment Speed',
     metricValue: '14 days',
+    flightDuration: '~4.5 hrs direct',
     image: '/images/countries/qatar.png',
     accent: 'from-rose-400/20 via-transparent to-emerald-400/10',
     highlight: true,
@@ -191,6 +195,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '14+ partners',
     metricLabel: 'Visa Approvals',
     metricValue: '7 days',
+    flightDuration: '~4.5 hrs direct',
     image: '/images/countries/oman.png',
     accent: 'from-amber-300/20 via-transparent to-emerald-500/10',
   },
@@ -203,6 +208,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '6 partners',
     metricLabel: 'Retention Rate',
     metricValue: '94%',
+    flightDuration: '~5 hrs direct',
     image: '/images/countries/bahrain.png',
     accent: 'from-pink-300/20 via-transparent to-indigo-400/20',
   },
@@ -215,6 +221,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '10 partners',
     metricLabel: 'Client Satisfaction',
     metricValue: '98%',
+    flightDuration: '~5 hrs direct',
     image: '/images/countries/kuwait.png',
     accent: 'from-cyan-400/25 via-transparent to-emerald-400/10',
   },
@@ -227,6 +234,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '7 partners',
     metricLabel: 'Success Rate',
     metricValue: '96%',
+    flightDuration: '~7 hrs transit',
     image: '/images/countries/brunei.png',
     accent: 'from-yellow-300/20 via-transparent to-sky-400/20',
   },
@@ -239,6 +247,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '5 partners',
     metricLabel: 'Processing Time',
     metricValue: '12 days',
+    flightDuration: '~4.5 hrs direct',
     image: '/images/countries/malaysia.png',
     accent: 'from-red-400/25 via-transparent to-cyan-400/20',
   },
@@ -251,6 +260,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '1 partner',
     metricLabel: 'Recruitment Status',
     metricValue: 'Candidates Full',
+    flightDuration: '~9 hrs flight',
     image: '/images/countries/japan.png',
     accent: 'from-rose-400/25 via-transparent to-indigo-500/20',
   },
@@ -263,6 +273,7 @@ const countryShowcase: CountryShowcaseItem[] = [
     partners: '1 partner',
     metricLabel: 'Work Permits',
     metricValue: 'Verified',
+    flightDuration: '~11 hrs transit',
     image: '/images/countries/poland.png',
     accent: 'from-red-300/25 via-transparent to-slate-900/40',
   },
@@ -763,7 +774,14 @@ export default function Home() {
                                 )}
                               </div>
 
-                              <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{country.cityHub}</p>
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{country.cityHub}</p>
+                                {country.flightDuration && (
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-100 bg-emerald-50/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-300">
+                                    ✈️ {country.flightDuration}
+                                  </span>
+                                )}
+                              </div>
 
                               <div className="relative aspect-[5/3] overflow-hidden rounded-[28px] bg-slate-100 dark:bg-slate-900/40">
                                 <Image
