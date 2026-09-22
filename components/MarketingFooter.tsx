@@ -150,8 +150,25 @@ export default function MarketingFooter({ variant = 'full', className }: Marketi
           <div className="flex flex-col items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400 sm:flex-row">
             <div className="space-y-1 text-center sm:text-left">
               <p>© {new Date().getFullYear()} {FOOTER_DATA.company.name}. All rights reserved.</p>
-              <p className="text-xs">
-                DOFE Lic #1363/074/075 • NAFEA Member • {FOOTER_DATA.company.established} • {FOOTER_DATA.company.location}
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                <a
+                  href="https://dofe.gov.np"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+                >
+                  DOFE Lic #1363/074/075
+                </a>{' '}
+                •{' '}
+                <a
+                  href="https://nafea.org.np"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-emerald-600 hover:underline dark:text-emerald-400"
+                >
+                  NAFEA Member
+                </a>{' '}
+                • ISO 9001:2015 Certified • {FOOTER_DATA.company.established} • {FOOTER_DATA.company.location}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6">
