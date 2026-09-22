@@ -185,6 +185,19 @@ export const organizationSchema = {
     postalCode: '44600',
     addressCountry: 'NP'
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 27.7058,
+    longitude: 85.3435
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:30',
+      closes: '17:30'
+    }
+  ],
   contactPoint: [{
     '@type': 'ContactPoint',
     telephone: '01-5919190',
@@ -192,6 +205,17 @@ export const organizationSchema = {
     areaServed: ['NP', 'AE', 'SA', 'QA', 'KW', 'OM', 'BH', 'MY', 'BN', 'PL', 'JP'],
     availableLanguage: ['English', 'Nepali', 'Hindi']
   }],
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Government License',
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Department of Foreign Employment (DOFE), Nepal'
+      },
+      name: 'Overseas Employment Agency License #1363/074/075'
+    }
+  ],
   sameAs: [
     siteConfig.links.facebook,
     siteConfig.links.instagram,
