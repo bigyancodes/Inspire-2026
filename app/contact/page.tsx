@@ -343,6 +343,38 @@ export default function ContactPage() {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
+
+              {/* Transit & Visiting Guide */}
+              <div className={`${CARD} p-6 sm:p-7 space-y-4`}>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 text-sm font-bold">
+                    📍
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 dark:text-white text-base">Office Transit & Visitor Access</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Headquarters Landmark & Reception Guide</p>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2 text-xs text-slate-600 dark:text-slate-300">
+                  <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+                    <p className="font-semibold text-slate-900 dark:text-white mb-1">🏢 Key Landmarks</p>
+                    <p>Opposite lane to Dwarika’s Hotel, 800m east of Gaushala Ring Road intersection, 5 minutes from Tribhuvan International Airport (TIA).</p>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+                    <p className="font-semibold text-slate-900 dark:text-white mb-1">🚌 Public Commute</p>
+                    <p>Direct microbuses & city buses from Ratnapark, Koteshwor, and Chabahil stop at Battisputali Chowk (3-minute walk to gate).</p>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+                    <p className="font-semibold text-slate-900 dark:text-white mb-1">🕒 Walk-in Verification Hours</p>
+                    <p>Sunday – Friday: 09:30 AM – 05:30 PM. Passport submission & document intake desk closes at 04:30 PM.</p>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-3.5 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+                    <p className="font-semibold text-slate-900 dark:text-white mb-1">🅿️ Candidate Facilities</p>
+                    <p>On-site dedicated parking for two-wheelers and visitors. AC waiting lounge with biometric counter assistance.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
