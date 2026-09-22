@@ -451,6 +451,17 @@ export default function Home() {
                   </svg>
                 </a>
               </div>
+
+              <div className="flex flex-wrap items-center gap-5 pt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span>DOFE Licensed #1363/074/075</span>
+                </div>
+                <span className="text-slate-300 dark:text-slate-700">·</span>
+                <a href="#faq" className="transition hover:text-emerald-600 dark:hover:text-emerald-300 underline underline-offset-4 decoration-emerald-500/40">
+                  Read Candidate FAQs
+                </a>
+              </div>
             </div>
 
             <div className="relative animate-fade-right" style={{ animationDelay: '0.12s' }}>
