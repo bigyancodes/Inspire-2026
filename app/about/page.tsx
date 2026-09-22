@@ -179,6 +179,15 @@ const milestones = [
     icon: TrophyIcon,
     gradient: 'from-amber-400 to-emerald-500',
   },
+  {
+    year: '2026 Q3',
+    title: 'Biometric Integration & FEIMS API',
+    description: 'Direct synchronization with the Nepal Ministry of Labour FEIMS portal and biometric verification kiosk deployed at Battisputali HQ.',
+    achievement: '100% Paperless Clearance',
+    stats: 'Instant Verification',
+    icon: SparklesIcon,
+    gradient: 'from-blue-500 to-emerald-500',
+  },
 ];
 
 const achievements = [
