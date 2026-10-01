@@ -16,6 +16,8 @@ export interface Job {
     experience: string;
     urgent: boolean;
     image: string;
+    pdf?: string;
+    lotNumber?: string;
 }
 
 // Helper to read data
@@ -69,6 +71,8 @@ export async function POST(request: Request) {
             experience: body.experience || 'Not specified',
             urgent: body.urgent || false,
             image: body.image || '/images/logo.png', // Default image if none provided
+            pdf: body.pdf || undefined,
+            lotNumber: body.lotNumber || undefined,
         };
 
         jobs.unshift(newJob); // Add to beginning of list
