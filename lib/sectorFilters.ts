@@ -9,3 +9,22 @@ export const sectorFilters = {
 } as const;
 
 export type SectorId = keyof typeof sectorFilters;
+
+export function resolveSector(value: string | null): SectorId | 'all' {
+  if (!value) return 'all';
+  const key = value.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(sectorFilters, key)) return key as SectorId;
+  const aliases: Record<string, SectorId> = {
+    'it & telecom': 'it-telecom', 'it & technology': 'it-telecom',
+    'facility management': 'facility-management', automobiles: 'automotive',
+    retail: 'sales-retail', 'sales & retail': 'sales-retail',
+  };
+  return Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : 'all';
+}
+
+export function matchesSector(job: { title: string; category: string }, sector: SectorId | 'all'): boolean {
+  if (sector === 'all') return true;
+  const filter = sectorFilters[sector];
+  const title = job.title.toLowerCase();
+  return (filter.categories as readonly string[]).includes(job.category.toLowerCase()) || filter.terms.some(term => title.includes(term));
+}
