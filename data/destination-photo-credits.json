@@ -1,0 +1,74 @@
+{
+  "saudi-arabia": {
+    "title": "File:Riyadh Skyline New.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline_New.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Riyadh_Skyline_New.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "author": "mo-- (Talk",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "description": "",
+    "width": 1059,
+    "height": 714,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "qatar": {
+    "title": "File:Doha - West Bay Skyline 04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Doha_-_West_Bay_Skyline_04.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Doha_-_West_Bay_Skyline_04.jpg/1280px-Doha_-_West_Bay_Skyline_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "P. Hughes",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "Buildings along the West Bay skyline, Doha, Qatar",
+    "width": 5594,
+    "height": 3969,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "uae": {
+    "title": "File:Dubai Skyline mit Burj Khalifa (18241030269).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Dubai_Skyline_mit_Burj_Khalifa_%2818241030269%29.jpg/1280px-Dubai_Skyline_mit_Burj_Khalifa_%2818241030269%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Tim Reckmann from Hamm, Deutschland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Dubai Skyline mit Burj Khalifa",
+    "width": 5289,
+    "height": 3526,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "kuwait": {
+    "title": "File:Kuwait Towers (4730605035).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuwait_Towers_(4730605035).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Kuwait_Towers_%284730605035%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "author": "Courtney Collison",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Kuwait Towers",
+    "width": 1024,
+    "height": 683,
+    "adaptation": "Converted to WebP and displayed with a responsive crop."
+  },
+  "oman": {
+    "title": "File:The Mutrah Corniche (8727033568).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Mutrah_Corniche_(8727033568).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/The_Mutrah_Corniche_%288727033568%29.jpg/1280px-The_Mutrah_Corniche_%288727033568%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Francisco Anzola",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "The Mutrah Corniche",
+    "width": 3797,
+    "height": 2642,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "bahrain": {
+    "title": "File:Manama Manama Skyline 14.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Manama_Manama_Skyline_14.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Manama_Manama_Skyline_14.jpg/1280px-Manama_Manama_Skyline_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Manama Skyline, Bahrain",
+    "width": 4080,
+    "height": 2373,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  }
+}
