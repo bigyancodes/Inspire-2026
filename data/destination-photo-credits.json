@@ -70,5 +70,53 @@
     "width": 4080,
     "height": 2373,
     "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "malaysia": {
+    "title": "File:The Twins SE Asia 2019 (49171985716).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Twins_SE_Asia_2019_%2849171985716%29.jpg/1280px-The_Twins_SE_Asia_2019_%2849171985716%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "James Kerwin from Tbilisi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Petronas Towers in December 2019",
+    "width": 8472,
+    "height": 5648,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "brunei": {
+    "title": "File:Sultan Omar Ali Saifuddin Mosque 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sultan_Omar_Ali_Saifuddin_Mosque_02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Sultan_Omar_Ali_Saifuddin_Mosque_02.jpg/1280px-Sultan_Omar_Ali_Saifuddin_Mosque_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "sam garza from Los Angeles, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Dusk at the Sultan Omar Ali Saifuddin Mosque in Brunei on the eve of Ramadan.",
+    "width": 3933,
+    "height": 2622,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "japan": {
+    "title": "File:Tokyo Tower, Minato City.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/1280px-Tokyo_Tower%2C_Minato_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "David Kernan",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "description": "A high-angle night photograph of Tokyo, Japan. The Tokyo Tower is prominently illuminated in its traditional orange \"Landmark Light.\" To the left, several modern skyscrapers are visible, including the Azabudai Hills Mori JP Tower and the Roppongi Hil",
+    "width": 5991,
+    "height": 3370,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
+  },
+  "poland": {
+    "title": "File:A Warsaw skyline at dusk 3345h5u5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Warsaw_skyline_at_dusk_3345h5u5.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/A_Warsaw_skyline_at_dusk_3345h5u5.jpg/1280px-A_Warsaw_skyline_at_dusk_3345h5u5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Simon Jowett (Flikr)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "A Warsaw skyline at dusk",
+    "width": 3253,
+    "height": 1791,
+    "adaptation": "Resized, converted to WebP and displayed with a responsive crop."
   }
 }
