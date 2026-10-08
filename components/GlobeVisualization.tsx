@@ -166,32 +166,158 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement) {
   };
 }
 
-export default function GlobeVisualization() {
-    const [isLoaded, setIsLoaded] = useState(false);
+export default function GlobeVisualization({ region = 'All' }: { region?: Region }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rendererRef = useRef<ReturnType<typeof createRenderer>>(null);
+  const viewRef = useRef(HOME);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [frame, setFrame] = useState({ view: HOME, index: 0, progress: 0, cycle: 0 });
+  const [status, setStatus] = useState<'loading' | 'ready' | 'fallback'>('loading');
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const effectId = useId().replace(/:/g, '');
+  const clockRef = useRef(0);
+  const visibleDestinations = useMemo(() => destinations.filter(item => region === 'All' || item.region === region), [region]);
+  const selected = visibleDestinations[frame.index % visibleDestinations.length] ?? destinations[0];
+  const { view, progress } = frame;
+  const hub = project(coordinates(HUB.latitude, HUB.longitude), view);
+  const destination = project(coordinates(selected.latitude, selected.longitude), view);
+  const flight = Math.max(0, Math.min(1, (progress - 0.1) / 0.66));
+  const arrival = flight === 1;
 
-    return (
-        <div className="relative h-full w-full overflow-hidden">
-            {/* Video Container with Masking for Edge Blending */}
-            <div
-                className={`relative h-full w-full transition-opacity duration-1000 ease-in-out ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
-                style={{
-                    maskImage: 'linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)'
-                }}
-            >
-                <video
-                    className="h-full w-full object-cover scale-110" // Slight scale to ensure coverage during movement
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    onPlay={() => setIsLoaded(true)}
-                    src="/videos/globe.mp4"
-                />
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
 
-                {/* Subtle Vignette Overlay for Depth */}
-                <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(15,23,42,0.2)_100%)] dark:bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.4)_100%)]" />
-            </div>
-        </div>
-    );
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let disposed = false;
+    const texture = new window.Image();
+    const resize = new ResizeObserver(() => rendererRef.current?.draw(viewRef.current));
+    resize.observe(canvas);
+    texture.onload = () => {
+      if (disposed) return;
+      try {
+        rendererRef.current = createRenderer(canvas, texture);
+        if (!rendererRef.current) { setStatus('fallback'); return; }
+        rendererRef.current.draw(viewRef.current);
+        setStatus('ready');
+      } catch { setStatus('fallback'); }
+    };
+    texture.onerror = () => { if (!disposed) setStatus('fallback'); };
+    const lost = (event: Event) => { event.preventDefault(); setStatus('fallback'); };
+    canvas.addEventListener('webglcontextlost', lost);
+    texture.src = '/images/earth-day.jpg';
+    return () => {
+      disposed = true;
+      texture.onload = null; texture.onerror = null;
+      resize.disconnect();
+      canvas.removeEventListener('webglcontextlost', lost);
+      rendererRef.current?.dispose();
+      rendererRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    clockRef.current = 0;
+    setFrame({ view: HOME, index: 0, progress: 0, cycle: 0 });
+    viewRef.current = HOME;
+    rendererRef.current?.draw(HOME);
+  }, [region]);
+
+  // One clock drives the globe, the route tracer, the travelling particles and
+  // the arrival pulse. Stop spending frames when off-screen or in a hidden tab.
+  useEffect(() => {
+    if (status !== 'ready' || paused || reducedMotion || !visibleDestinations.length) return;
+    let request = 0;
+    let last = 0;
+    let lastPaint = 0;
+    let inView = false;
+    const observer = new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+    }, { threshold: 0.1 });
+    if (panelRef.current) observer.observe(panelRef.current);
+    const animate = (now: number) => {
+      request = window.requestAnimationFrame(animate);
+      if (!inView || document.hidden) { last = 0; return; }
+      if (!last) last = now;
+      const delta = Math.min(now - last, 80);
+      last = now;
+      clockRef.current += delta;
+      if (now - lastPaint < 32) return;
+      const elapsed = now - lastPaint;
+      lastPaint = now;
+      const cycle = Math.floor(clockRef.current / 4800);
+      const index = cycle % visibleDestinations.length;
+      const progress = clockRef.current % 4800 / 4800;
+      const country = visibleDestinations[index];
+      const targetLongitude = (HUB.longitude + country.longitude) / 2 + Math.sin(progress * Math.PI) * 4;
+      const targetLatitude = 21 + Math.sin(clockRef.current / 14000) * 4;
+      const blend = 1 - Math.exp(-Math.min(elapsed, 80) / 650);
+      const current = viewRef.current;
+      const next = {
+        longitude: current.longitude + (targetLongitude - current.longitude) * blend,
+        latitude: current.latitude + (targetLatitude - current.latitude) * blend,
+      };
+      viewRef.current = next;
+      rendererRef.current?.draw(next);
+      setFrame({ view: next, index, progress, cycle });
+    };
+    request = window.requestAnimationFrame(animate);
+    return () => { window.cancelAnimationFrame(request); observer.disconnect(); };
+  }, [status, paused, reducedMotion, visibleDestinations]);
+
+  return (
+    <div ref={panelRef} className={`inspire-globe-panel ${paused || reducedMotion ? 'is-paused' : ''}`}>
+      <div className="inspire-globe-header">
+        <div><span className="inspire-globe-eyebrow">From Nepal, across the world</span><p>One connection. A new possibility.</p></div>
+        <span className="inspire-network-status"><i /> Global connections</span>
+      </div>
+      <div className="inspire-globe-stage" role="img" aria-label={`Animated network from Kathmandu to ${visibleDestinations.map(item => item.name).join(', ')}`}>
+        <div className="inspire-globe-orbit" aria-hidden="true" />
+        <canvas ref={canvasRef} className={`inspire-globe-canvas ${status === 'ready' ? 'is-ready' : ''}`} aria-hidden="true" />
+        {status === 'loading' && <div className="inspire-globe-loading" role="status">Preparing the globe…</div>}
+        {status === 'fallback' && <div className="inspire-globe-fallback"><span>NEPAL → THE WORLD</span><p>Connected across GCC, Asia Pacific and Europe.</p><p>10 destinations. One connected network.</p></div>}
+        {status === 'ready' && <>
+          <svg className="inspire-globe-routes" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+            <defs>
+              <filter id={`${effectId}-glow`} x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3" /></filter>
+            </defs>
+            {visibleDestinations.map(item => <path key={item.name} d={route(item.latitude, item.longitude, view)} stroke="#6bd9c1" strokeWidth="0.7" opacity={item.name === selected.name ? 0.34 : 0.18} />)}
+            <path className="inspire-active-route" d={route(selected.latitude, selected.longitude, view, reducedMotion ? 1 : flight)} stroke="#8bf4d0" strokeWidth="6" opacity="0.32" filter={`url(#${effectId}-glow)`} />
+            <path d={route(selected.latitude, selected.longitude, view, reducedMotion ? 1 : flight)} stroke="#c4ffe7" strokeWidth="1.6" />
+            {visibleDestinations.map(item => {
+              const point = project(coordinates(item.latitude, item.longitude), view);
+              return point.visible ? <circle key={item.name} cx={point.x} cy={point.y} r={item.name === selected.name ? 4 : 2.5} fill={item.name === selected.name ? '#e7fff3' : '#8ae5d1'} stroke="#102b36" strokeWidth="1" /> : null;
+            })}
+            {!reducedMotion && flight > 0 && flight < 1 && [0, 0.035, 0.07, 0.105, 0.14].map((offset, index) => {
+              const position = journeyPoint(selected.latitude, selected.longitude, Math.max(0, flight - offset), view);
+              return position.visible ? <g key={index} className="inspire-travelling-dot">
+                {index === 0 && <circle cx={position.x} cy={position.y} r="10" fill="#5dfac4" opacity="0.6" filter={`url(#${effectId}-glow)`} />}
+                <circle cx={position.x} cy={position.y} r={index === 0 ? 3.5 : 2.5 - index * 0.35} fill={index === 0 ? '#ffffff' : '#93ffd4'} opacity={1 - index * 0.18} />
+              </g> : null;
+            })}
+            {arrival && destination.visible && <g key={frame.cycle}>
+              <circle className="inspire-arrival-ring" cx={destination.x} cy={destination.y} r="6" fill="none" stroke="#9affd6" strokeWidth="1.3" />
+              <circle className="inspire-arrival-ring is-delayed" cx={destination.x} cy={destination.y} r="6" fill="none" stroke="#9affd6" strokeWidth="1" />
+            </g>}
+            {hub.visible && <><circle className="inspire-hub-halo" cx={hub.x} cy={hub.y} r="15" fill="#56e8c1" fillOpacity="0.12" stroke="#56e8c1" strokeOpacity="0.4" /><circle cx={hub.x} cy={hub.y} r="5" fill="#78f4ca" stroke="#fff" strokeWidth="1.5" /></>}
+          </svg>
+          {hub.visible && <div className="inspire-globe-label is-hub" style={{ left: `${hub.x / 5}%`, top: `${hub.y / 5}%` }}><span>Kathmandu</span><strong>NEPAL HQ</strong></div>}
+          {destination.visible && <div key={selected.name} className={`inspire-globe-label is-destination ${arrival ? 'has-arrived' : ''}`} style={{ left: `${destination.x / 5}%`, top: `${destination.y / 5}%` }}><span>{selected.city}</span><strong>{selected.name}</strong></div>}
+        </>}
+      </div>
+      <div className="inspire-globe-footer">
+        <div className="inspire-globe-connection"><span className="inspire-connection-caption">A world of opportunity</span><p>Kathmandu <span aria-hidden="true">→</span> <strong key={selected.name}>{selected.city}</strong></p></div>
+        <div className="inspire-globe-playback"><span>{String(frame.index % visibleDestinations.length + 1).padStart(2, '0')} <i>/ {String(visibleDestinations.length).padStart(2, '0')}</i></span>{status === 'ready' && !reducedMotion && <button type="button" aria-label={paused ? 'Resume globe animation' : 'Pause globe animation'} onClick={() => setPaused(previous => !previous)}>{paused ? '▶' : 'Ⅱ'}</button>}</div>
+      </div>
+      <div className="inspire-connection-sequence" aria-hidden="true">{visibleDestinations.map((item, index) => <span key={item.name} className={index === frame.index % visibleDestinations.length ? 'is-current' : ''}><i style={{ transform: `scaleX(${index === frame.index % visibleDestinations.length ? progress : index < frame.index % visibleDestinations.length ? 1 : 0})` }} /></span>)}</div>
+      <div className="inspire-globe-note"><span>Animated destination network</span><span>Earth imagery: NASA Blue Marble</span></div>
+    </div>
+  );
 }
