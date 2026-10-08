@@ -1,0 +1,20 @@
+.page { min-height: 100vh; background: var(--site-page,#fff); color: var(--site-ink,#213a2b); }
+.wordmark{position:relative;display:block;width:176px;height:56px;overflow:hidden;flex-shrink:0;}.wordmark img{position:absolute;width:176px;height:176px;max-width:none;left:0;top:-58px;}:global(.dark) .wordmark{background:#fff;border-radius:3px;}
+.container { max-width: 1280px; margin-inline: auto; }
+.section { padding: 5rem 2rem; }
+.soft { background: var(--site-soft,#f5f7f4); }
+.eyebrow { margin: 0 0 1rem; color: var(--site-muted,#627367); text-transform: uppercase; letter-spacing: .14em; font-size: .8125rem; font-weight: 600; }
+.title { margin: 0; color: var(--site-heading,#173f2b); font-size: clamp(2rem,3.2vw,2.75rem); font-weight: 650; line-height: 1.15; letter-spacing: -.035em; }
+.lead { max-width: 43rem; margin-top: 1.125rem; color: var(--site-muted,#627367); font-size: 1.0625rem; line-height: 1.8; }
+.button,.outline { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; border: 1px solid transparent; border-radius: 5px; padding: .75rem 1.25rem; font-size: .9375rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s,border-color .15s; }
+.button { background: #155239; color: #fff; border-color: #155239; }
+.button:hover { background: #0b3e28; border-color: #0b3e28; }
+.outline { background: var(--site-surface,#fff); color: var(--site-brand,#215c3d); border-color: var(--site-line,#d4dfd6); }
+.outline:hover { background: var(--site-soft,#f5f7f4); border-color: #668d73; }
+.button:focus-visible,.outline:focus-visible { outline: 2px solid #3d8256; outline-offset: 4px; }
+.panel { border: 1px solid var(--site-line,#dce4dc); background: var(--site-surface,#fff); border-radius: 8px; }
+.field { width: 100%; min-height: 46px; border: 1px solid var(--site-line,#d4dfd6); border-radius: 5px; background: var(--site-surface,#fff); color: var(--site-ink,#213a2b); padding: .75rem .875rem; font: inherit; font-size: .9375rem; }
+.field:focus-visible { outline: 2px solid #3d8256; outline-offset: 2px; }
+.textLink { color: var(--site-brand,#215c3d); text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+@media(max-width:640px){.section{padding:3.5rem 1rem;}.lead{font-size:1rem;}}
+@media(prefers-reduced-motion:reduce){.button,.outline{transition:none;}}
