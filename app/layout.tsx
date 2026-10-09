@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./professional.css";
 import { defaultMetadata, organizationSchema, faqSchema } from './seo.config';
 import Script from 'next/script';
 import ClientLayout from '@/components/ClientLayout';

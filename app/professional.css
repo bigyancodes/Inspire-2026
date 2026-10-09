@@ -1,0 +1,15 @@
+.professional-site { --site-page:#fff;--site-surface:#fff;--site-soft:#f5f7f4;--site-line:#dce4dc;--site-ink:#263d2e;--site-heading:#173f2b;--site-muted:#627367;--site-brand:#215c3d; background:var(--site-page);color:var(--site-ink);font-family:Arial,Helvetica,system-ui,sans-serif; }
+.dark .professional-site { --site-page:#071810;--site-surface:#102119;--site-soft:#0d2015;--site-line:#2a4232;--site-ink:#dfe9e0;--site-heading:#e3f0e5;--site-muted:#a6b9ac;--site-brand:#a7d9b5; }
+/* Keep legacy public pages consistent while preserving their content and controls. */
+.professional-site [class*="blur-["]:not([class*="backdrop-blur"]),.professional-site .absolute.blur-3xl,.professional-site .absolute.blur-2xl,.professional-site .absolute.blur-xl { display:none!important; }
+.professional-site [class*="shadow-["],.professional-site .shadow-2xl,.professional-site .shadow-xl { box-shadow:none!important; }
+.professional-site [class*="rounded-["] { border-radius:10px; }
+.professional-site [class*="bg-clip-text"][class*="text-transparent"] { background-image:none!important;color:var(--site-brand)!important;-webkit-text-fill-color:var(--site-brand); }
+.professional-site [class*="bg-gradient-to-"][class*="text-white"] { background-image:none!important;background-color:#155239; }
+.professional-site [class*="bg-gradient-to-"][class~="from-slate-50"],.professional-site [class*="bg-gradient-to-"][class~="from-emerald-50"],.professional-site [class*="bg-gradient-to-"][class~="from-amber-50"] { background-image:none!important;background-color:var(--site-soft); }
+.professional-site [class*="bg-gradient-to-"][class~="from-emerald-500"] { background-image:none!important;background-color:#155239; }
+.professional-site .animate-ping,.professional-site .animate-blob,.professional-site .animate-gradient-x { animation:none!important; }
+.professional-site .text-xs { font-size:.8125rem; }
+.professional-site :is(button,a,input,select,textarea):focus-visible { outline:2px solid #3c8055;outline-offset:3px; }
+@media(max-width:640px){.professional-site h1{font-size:clamp(2rem,8.5vw,2.5rem)!important;line-height:1.12!important;overflow-wrap:anywhere;}.professional-site h2{overflow-wrap:anywhere;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}.professional-site .animate-fade-up,.professional-site .animate-fade-right,.professional-site .animate-rise-delayed{animation:none!important;opacity:1!important;transform:none!important;}}
