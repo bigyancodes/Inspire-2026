@@ -1,5 +1,7 @@
 .professional-site { --site-page:#fff;--site-surface:#fff;--site-soft:#f5f7f4;--site-line:#dce4dc;--site-ink:#263d2e;--site-heading:#173f2b;--site-muted:#627367;--site-brand:#215c3d; background:var(--site-page);color:var(--site-ink);font-family:Arial,Helvetica,system-ui,sans-serif; }
-.dark .professional-site { --site-page:#071810;--site-surface:#102119;--site-soft:#0d2015;--site-line:#2a4232;--site-ink:#dfe9e0;--site-heading:#e3f0e5;--site-muted:#a6b9ac;--site-brand:#a7d9b5; }
+.dark .professional-site { color-scheme:dark;--site-page:#121315;--site-surface:#191b1e;--site-soft:#1f2125;--site-line:#34373d;--site-ink:#e8eaed;--site-heading:#f4f4f5;--site-muted:#a6aab2;--site-brand:#a4d6c0; }
+.dark .professional-site .inspire-globe-panel { background:radial-gradient(ellipse at 52% 46%,#28313d 0%,#1b2028 45%,#15171b 80%);border-color:#34373d; }
+.dark .professional-site .inspire-globe-label { background:#191b1ef5; }
 /* Keep legacy public pages consistent while preserving their content and controls. */
 .professional-site [class*="blur-["]:not([class*="backdrop-blur"]),.professional-site .absolute.blur-3xl,.professional-site .absolute.blur-2xl,.professional-site .absolute.blur-xl { display:none!important; }
 .professional-site [class*="shadow-["],.professional-site .shadow-2xl,.professional-site .shadow-xl { box-shadow:none!important; }
