@@ -1,5 +1,5 @@
 .page { min-height: 100vh; background: var(--site-page,#fff); color: var(--site-ink,#213a2b); }
-.wordmark{position:relative;display:block;width:176px;height:56px;overflow:hidden;flex-shrink:0;}.wordmark img{position:absolute;width:176px;height:176px;max-width:none;left:0;top:-58px;}:global(.dark) .wordmark{background:#fff;border-radius:3px;}
+.wordmark{position:relative;display:block;width:176px;height:56px;overflow:hidden;flex-shrink:0;}.wordmark img{position:absolute;width:176px;height:176px;max-width:none;left:0;top:-58px;}:global(.dark) .wordmark img{filter:brightness(0) invert(1);}
 .container { max-width: 1280px; margin-inline: auto; }
 .section { padding: 5rem 2rem; }
 .soft { background: var(--site-soft,#f5f7f4); }
