@@ -37,18 +37,18 @@
 .credits > p { max-width: 48rem; margin: .5rem 0; }
 .credits ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 2rem; margin-top: .75rem; list-style: none; }
 .credits a { color: #30634b; text-decoration: underline; text-underline-offset: 3px; }
-:global(.dark) .directory { border-color: #293b34; color: #e0eae4; }
-:global(.dark) .intro h2 { color: #e1f1e7; }
-:global(.dark) .intro > p, :global(.dark) .bottom > p { color: #a0b2a7; }
-:global(.dark) .card { background: #0f1c17; border-color: #2b3b32; }
-:global(.dark) .card:hover { border-color: #648273; }
-:global(.dark) .content h3 { color: #e5ede7; }
-:global(.dark) .location, :global(.dark) .sectors { color: #a7b9ad; }
-:global(.dark) .link { color: #a4ddbc; border-color: #293b32; }
-:global(.dark) .filters button, :global(.dark) .pagination button { background: #0f1c17; border-color: #3d5045; color: #c4d6c9; }
-:global(.dark) .filters button[aria-pressed='true'], :global(.dark) .pagination button[aria-current='page'] { background: #1b6546; border-color: #1b6546; color: #fff; }
-:global(.dark) .credits { color: #9fb0a5; }
-:global(.dark) .credits a { color: #a4ddbc; }
+:global(.dark) .directory { border-color: var(--site-line,#34373d); color: var(--site-ink,#e8eaed); }
+:global(.dark) .intro h2 { color: var(--site-heading,#f4f4f5); }
+:global(.dark) .intro > p, :global(.dark) .bottom > p { color: var(--site-muted,#a6aab2); }
+:global(.dark) .card { background: var(--site-surface,#191b1e); border-color: var(--site-line,#34373d); }
+:global(.dark) .card:hover { border-color: #62666e; }
+:global(.dark) .content h3 { color: var(--site-heading,#f4f4f5); }
+:global(.dark) .location, :global(.dark) .sectors { color: var(--site-muted,#a6aab2); }
+:global(.dark) .link { color: var(--site-brand,#a4d6c0); border-color: var(--site-line,#34373d); }
+:global(.dark) .filters button, :global(.dark) .pagination button { background: var(--site-surface,#191b1e); border-color: #4b4f57; color: var(--site-ink,#e8eaed); }
+:global(.dark) .filters button[aria-pressed='true'], :global(.dark) .pagination button[aria-current='page'] { background: #3c4149; border-color: #727984; color: #fff; }
+:global(.dark) .credits { color: var(--site-muted,#a6aab2); }
+:global(.dark) .credits a { color: var(--site-brand,#a4d6c0); }
 @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) {
   .directory { padding-top: 2rem; scroll-margin-top: 6.25rem; }
