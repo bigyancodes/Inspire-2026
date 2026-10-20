@@ -34,18 +34,18 @@
 .employer h3 { color: #284332; margin: 0; font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -.02em; }
 .employer p { margin-top: .375rem; font-size: 1rem; line-height: 1.6; color: #667368; }
 .card:focus-visible, .outlineButton:focus-visible, .solidButton:focus-visible { outline: 2px solid #2c784b; outline-offset: 5px; }
-:global(.dark) .section { background: #081710; border-color: #26372c; color: #dbe8dd; }
-:global(.dark) .header h2 { color: #d8ecdd; }
-:global(.dark) .eyebrow, :global(.dark) .headerAside p, :global(.dark) .introduction { color: #a3b7a8; }
-:global(.dark) .card { background: #102218; border-color: #2b4032; }
-:global(.dark) .card:hover { background: #142b1d; border-color: #7a9c82; }
-:global(.dark) .icon { background: #1c3826; color: #a0d1ad; }
-:global(.dark) .cardHeading h3, :global(.dark) .employer h3 { color: #dceade; }
-:global(.dark) .description, :global(.dark) .roles li, :global(.dark) .employer p { color: #a1b6a7; }
-:global(.dark) .cardLink { color: #acd7b4; border-color: #2c4031; }
-:global(.dark) .outlineButton { color: #b0d8b8; border-color: #577760; }
-:global(.dark) .outlineButton:hover { background: #193323; }
-:global(.dark) .employer { border-color: #2c4031; }
+:global(.dark) .section { background: var(--site-page,#121315); border-color: var(--site-line,#34373d); color: var(--site-ink,#e8eaed); }
+:global(.dark) .header h2 { color: var(--site-heading,#f4f4f5); }
+:global(.dark) .eyebrow, :global(.dark) .headerAside p, :global(.dark) .introduction { color: var(--site-muted,#a6aab2); }
+:global(.dark) .card { background: var(--site-surface,#191b1e); border-color: var(--site-line,#34373d); }
+:global(.dark) .card:hover { background: var(--site-soft,#1f2125); border-color: #62666e; }
+:global(.dark) .icon { background: var(--site-soft,#1f2125); color: #b6c7bf; }
+:global(.dark) .cardHeading h3, :global(.dark) .employer h3 { color: var(--site-heading,#f4f4f5); }
+:global(.dark) .description, :global(.dark) .roles li, :global(.dark) .employer p { color: var(--site-muted,#a6aab2); }
+:global(.dark) .cardLink { color: var(--site-brand,#a4d6c0); border-color: var(--site-line,#34373d); }
+:global(.dark) .outlineButton { color: var(--site-ink,#e8eaed); border-color: #62666e; }
+:global(.dark) .outlineButton:hover { background: var(--site-soft,#1f2125); }
+:global(.dark) .employer { border-color: var(--site-line,#34373d); }
 @media (max-width: 1100px) {
   .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .primary, .secondary { grid-column: span 2; padding: 1.5rem; }
